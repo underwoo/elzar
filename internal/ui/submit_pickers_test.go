@@ -12,6 +12,7 @@ import (
 	"github.com/muesli/termenv"
 
 	"github.com/underwoo/elzar/internal/model"
+	"github.com/underwoo/elzar/internal/registry"
 	"github.com/underwoo/elzar/internal/slurm"
 	"github.com/underwoo/elzar/internal/submit"
 )
@@ -285,54 +286,104 @@ srun ./simulate
 	}
 }
 
-func TestReadmeMatchesFilesAndSubmitHelpKeys(t *testing.T) {
-	readmeBytes, err := os.ReadFile("../../README.md")
+func TestDocsKeyReferenceMatchesHelpKeys(t *testing.T) {
+	docBytes, err := os.ReadFile("../../docs/key-reference.md")
 	if err != nil {
 		t.Fatal(err)
 	}
-	readme := strings.ToLower(string(readmeBytes))
+	doc := string(docBytes)
+	docLower := strings.ToLower(doc)
 
-	app := NewWithOptions(nil, Options{})
-	app.tab = filesTab
-	for _, group := range app.builtinHelpGroups() {
-		if group.title != "Files" {
-			continue
-		}
-		for _, b := range group.bindings {
-			for _, k := range b.Keys() {
-				checkKeyInReadme(t, readme, k)
+	checkGroups := func(app *App) {
+		t.Helper()
+		for _, group := range app.builtinHelpGroups() {
+			for _, b := range group.bindings {
+				if b.Help().Key == "0-9" {
+					if !strings.Contains(doc, "`0`–`9`") && !strings.Contains(doc, "`0-9`") {
+						t.Fatalf("docs/key-reference.md is missing documented motion count range 0-9 from help.go")
+					}
+					continue
+				}
+				for _, k := range b.Keys() {
+					checkKeyInDoc(t, doc, docLower, k)
+				}
 			}
 		}
 	}
 
+	// Queue list (with pending and running jobs to cover all state-gated job actions).
+	app := NewWithOptions(nil, Options{})
+	app.queueJobs = []model.Job{{ID: 1, States: []model.State{model.StatePending}}}
+	checkGroups(app)
+	app.queueJobs = []model.Job{{ID: 2, States: []model.State{model.StateRunning}}}
+	checkGroups(app)
+
+	// Job detail view.
+	app.mode = modeDetail
+	app.detailJob = model.Job{ID: 2, States: []model.State{model.StateRunning}}
+	checkGroups(app)
+
+	// Edit job form.
+	app.mode = modeForm
+	checkGroups(app)
+
+	// Column picker and sort picker.
+	app.mode = modePicker
+	app.pickerColumns = true
+	checkGroups(app)
+	app.pickerColumns = false
+	checkGroups(app)
+
+	// Accounts list, cluster picker, and detail.
+	app.tab = registry.AccountsTab
+	app.mode = modeList
+	checkGroups(app)
+	app.mode = modePicker
+	app.accounts.picker = "clusters"
+	checkGroups(app)
+	app.mode = modeDetail
+	checkGroups(app)
+
+	// Files view.
+	app = NewWithOptions(nil, Options{})
+	app.tab = filesTab
+	checkGroups(app)
+
+	// Submit form.
 	app.mode = modeForm
 	app.submitForm.active = true
-	for _, group := range app.builtinHelpGroups() {
-		if group.title != "Submit form" {
-			continue
-		}
-		for _, b := range group.bindings {
-			for _, k := range b.Keys() {
-				checkKeyInReadme(t, readme, k)
-			}
-		}
-	}
+	checkGroups(app)
 }
 
-func checkKeyInReadme(t *testing.T, readmeLower, k string) {
+func checkKeyInDoc(t *testing.T, doc, docLower, k string) {
 	t.Helper()
+	if len(k) == 1 && k[0] >= 'A' && k[0] <= 'Z' {
+		token := "`" + k + "`"
+		if !strings.Contains(doc, token) {
+			t.Fatalf("docs/key-reference.md is missing documented key %q (%s) from help.go", k, token)
+		}
+		return
+	}
 	want := strings.ToLower(k)
 	switch want {
 	case "up":
-		want = "↑"
+		want = "`↑`"
 	case "down":
-		want = "↓"
+		want = "`↓`"
 	case "left":
-		want = "←"
+		want = "`←`"
 	case "right":
-		want = "→"
+		want = "`→`"
+	case " ":
+		want = "`space`"
+	case "pgdown":
+		want = "`pgdn`"
+	case "g":
+		want = "`gg`"
+	default:
+		want = "`" + want + "`"
 	}
-	if !strings.Contains(readmeLower, want) {
-		t.Fatalf("README.md is missing documented key %q (normalized %q) from help.go", k, want)
+	if !strings.Contains(docLower, want) {
+		t.Fatalf("docs/key-reference.md is missing documented key %q (normalized %q) from help.go", k, want)
 	}
 }
