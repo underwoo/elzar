@@ -4,7 +4,7 @@
 
 A terminal user interface for Slurm clusters: monitor active and recent jobs, inspect accounts and fairshare, browse files, and submit batch scripts—directly over the Slurm CLI with no `slurmrestd` required.
 
-**Documentation:** https://underwoo.github.io/elzar/
+**Documentation:** https://underwoo.io/elzar/
 **Releases:** https://github.com/underwoo/elzar/releases
 **Project status:** https://github.com/users/underwoo/projects/1
 
@@ -54,16 +54,16 @@ make build
 
 ## Documentation
 
-Full guides and reference documentation live at **https://underwoo.github.io/elzar/**:
+Full guides and reference documentation live at **https://underwoo.io/elzar/**:
 
-- [Install](https://underwoo.github.io/elzar/install/)
-- [Quick start](https://underwoo.github.io/elzar/quick-start/)
-- [Views (Queue, Recent, Accounts, Files)](https://underwoo.github.io/elzar/views/)
-- [Submitting jobs](https://underwoo.github.io/elzar/submitting-jobs/)
-- [Key reference](https://underwoo.github.io/elzar/key-reference/)
-- [Configuration](https://underwoo.github.io/elzar/configuration/)
-- [Plugins](https://underwoo.github.io/elzar/plugins/) (see also [`examples/plugins/`](examples/plugins/))
-- [Troubleshooting & FAQ](https://underwoo.github.io/elzar/troubleshooting/)
+- [Install](https://underwoo.io/elzar/install/)
+- [Quick start](https://underwoo.io/elzar/quick-start/)
+- [Views (Queue, Recent, Accounts, Files)](https://underwoo.io/elzar/views/)
+- [Submitting jobs](https://underwoo.io/elzar/submitting-jobs/)
+- [Key reference](https://underwoo.io/elzar/key-reference/)
+- [Configuration](https://underwoo.io/elzar/configuration/)
+- [Plugins](https://underwoo.io/elzar/plugins/) (see also [`examples/plugins/`](examples/plugins/))
+- [Troubleshooting & FAQ](https://underwoo.io/elzar/troubleshooting/)
 
 ## How elzar is built
 

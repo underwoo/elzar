@@ -1,5 +1,5 @@
 site_name: elzar
-site_url: https://underwoo.github.io/elzar/
+site_url: https://underwoo.io/elzar/
 site_description: A terminal interface for Slurm jobs, accounts, files, and batch submission.
 repo_name: underwoo/elzar
 repo_url: https://github.com/underwoo/elzar
