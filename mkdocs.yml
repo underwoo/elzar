@@ -1,0 +1,58 @@
+site_name: elzar
+site_url: https://underwoo.io/elzar/
+site_description: A terminal interface for Slurm jobs, accounts, files, and batch submission.
+repo_name: underwoo/elzar
+repo_url: https://github.com/underwoo/elzar
+edit_uri: edit/main/docs/
+
+theme:
+  name: material
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+plugins:
+  - search
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.superfences
+
+nav:
+  - Home: index.md
+  - Install: install.md
+  - Quick start: quick-start.md
+  - Views: views.md
+  - Submitting jobs: submitting-jobs.md
+  - Key reference: key-reference.md
+  - Configuration: configuration.md
+  - Plugins: plugins.md
+  - Troubleshooting & FAQ: troubleshooting.md
+  - Release notes: https://github.com/underwoo/elzar/releases
